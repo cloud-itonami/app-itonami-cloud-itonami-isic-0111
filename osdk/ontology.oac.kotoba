@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0111
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.cerealgrowingoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0111")
+  (:iri-base "https://itonami.cloud/ns/cereal-growing-operations#")
+
+  (class :cereal-growing-operations/CerealField
+    (:extends [:kotoba/Resource])
+    (:implements [:cereal-growing-operations/DomainGovernedArtifact])
+    (:primary-key :cereal-growing-operations/fieldId)
+    (:required [:cereal-growing-operations/fieldId :cereal-growing-operations/fieldName :cereal-growing-operations/areaHectares :cereal-growing-operations/soilType :cereal-growing-operations/lastSoilTestDate :cereal-growing-operations/isActive])
+    (:invariant "Every CerealField must have a unique fieldId and a non-negative areaHectares value.")
+    (:meaning "Authoritative registry of all cereal field parcels under management, enforcing uniqueness of field identifiers and validating area bounds."))
+
+  (class :cereal-growing-operations/PlantingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:cereal-growing-operations/DomainGovernedArtifact])
+    (:primary-key :cereal-growing-operations/plantingId)
+    (:required [:cereal-growing-operations/plantingId :cereal-growing-operations/cropVariety :cereal-growing-operations/seedRateKgPerHa :cereal-growing-operations/plantingDate :cereal-growing-operations/operatorId :cereal-growing-operations/governorApprovalRequired :cereal-growing-operations/fieldId])
+    (:invariant "A PlantingRecord's plantingDate must precede any associated YieldLog's harvestDate.")
+    (:meaning "Tracks the lifecycle of planting events from scheduling through germination to harvest, ensuring chronological ordering and variety complian"))
+
+  (class :cereal-growing-operations/YieldLog
+    (:extends [:kotoba/Resource])
+    (:implements [:cereal-growing-operations/DomainGovernedArtifact])
+    (:primary-key :cereal-growing-operations/yieldLogId)
+    (:required [:cereal-growing-operations/yieldLogId :cereal-growing-operations/harvestDate :cereal-growing-operations/totalYieldTonnes :cereal-growing-operations/yieldPerHectare :cereal-growing-operations/moisturePercent :cereal-growing-operations/qualityGrade :cereal-growing-operations/plantingId])
+    (:invariant "No FieldOperation may transition to a completed state without a corresponding AuditLedgerEntry recording a commit decision.")
+    (:meaning "Enforces the governor-gated decision pipeline (intake -> advise -> govern -> decide -> commit | request-approval -> commit | hold) before an"))
+
+  (class :cereal-growing-operations/FieldOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:cereal-growing-operations/DomainGovernedArtifact])
+    (:primary-key :cereal-growing-operations/operationId)
+    (:required [:cereal-growing-operations/operationId :cereal-growing-operations/operationType :cereal-growing-operations/scheduledDate :cereal-growing-operations/completedDate :cereal-growing-operations/costEstimate :cereal-growing-operations/governorDecision :cereal-growing-operations/fieldId])
+    (:invariant "Once an AuditLedgerEntry has isImmutable set to true, no subsequent mutation of its properties is permitted.")
+    (:meaning "Ensures append-only immutability of the audit ledger, preventing modification or deletion of recorded decisions."))
+
+  (class :cereal-growing-operations/SupplyProcurement
+    (:extends [:kotoba/Resource])
+    (:implements [:cereal-growing-operations/DomainGovernedArtifact])
+    (:primary-key :cereal-growing-operations/procurementId)
+    (:required [:cereal-growing-operations/procurementId :cereal-growing-operations/inputCategory :cereal-growing-operations/quantity :cereal-growing-operations/unitOfMeasure :cereal-growing-operations/unitPrice :cereal-growing-operations/orderDate :cereal-growing-operations/operationId])
+    (:invariant "SupplyProcurement inputCategory must not be 'pesticide' unless explicitly authorized by a governor-approved exception.")
+    (:meaning "Validates supply procurement orders against budget constraints and input category restrictions (excluding pesticide application authority)."))
+
+  (class :cereal-growing-operations/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:cereal-growing-operations/DomainGovernedArtifact])
+    (:primary-key :cereal-growing-operations/ledgerEntryId)
+    (:required [:cereal-growing-operations/ledgerEntryId :cereal-growing-operations/decisionType :cereal-growing-operations/decisionTimestamp :cereal-growing-operations/actorId :cereal-growing-operations/rationale :cereal-growing-operations/isImmutable :cereal-growing-operations/operationId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable append-only entry in the governor decision audit ledger."))
+
+  (relation :cereal-growing-operations/fieldHasPlantingRecord
+    (:from :cereal-growing-operations/CerealField)
+    (:to :cereal-growing-operations/PlantingRecord)
+    (:foreign-key :cereal-growing-operations/fieldId))
+
+  (relation :cereal-growing-operations/plantingRecordHasYieldLog
+    (:from :cereal-growing-operations/PlantingRecord)
+    (:to :cereal-growing-operations/YieldLog)
+    (:foreign-key :cereal-growing-operations/plantingId))
+
+  (relation :cereal-growing-operations/fieldHasFieldOperation
+    (:from :cereal-growing-operations/CerealField)
+    (:to :cereal-growing-operations/FieldOperation)
+    (:foreign-key :cereal-growing-operations/fieldId))
+
+  (relation :cereal-growing-operations/fieldOperationHasProcurement
+    (:from :cereal-growing-operations/FieldOperation)
+    (:to :cereal-growing-operations/SupplyProcurement)
+    (:foreign-key :cereal-growing-operations/operationId))
+
+  (relation :cereal-growing-operations/fieldOperationHasAuditEntry
+    (:from :cereal-growing-operations/FieldOperation)
+    (:to :cereal-growing-operations/AuditLedgerEntry)
+    (:foreign-key :cereal-growing-operations/operationId))
+
+  (action :cereal-growing-operations/register-cereal-field
+    (:target :cereal-growing-operations/CerealField)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new cereal field parcel for cultivation tracking under ISIC 0111."))
+
+  (action :cereal-growing-operations/log-planting-event
+    (:target :cereal-growing-operations/PlantingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a planting operation on a field with crop variety, seed rate, and operator details."))
+
+  (action :cereal-growing-operations/record-harvest-yield
+    (:target :cereal-growing-operations/YieldLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log the harvest yield measurement including tonnage, moisture, and quality grade."))
+
+  (action :cereal-growing-operations/schedule-field-operation
+    (:target :cereal-growing-operations/FieldOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new field operation schedule entry for tillage, irrigation, or other field work."))
+
+  (action :cereal-growing-operations/submit-governor-decision
+    (:target :cereal-growing-operations/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable decision entry (commit, hold, or approval-rejected) to the audit ledger."))
+
+  (action :cereal-growing-operations/initiate-supply-procurement
+    (:target :cereal-growing-operations/SupplyProcurement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a procurement order for farm inputs such as seed, fertilizer, or equipment."))
+
+)
