@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CerealField } from './CerealField.js';
-import type { YieldLog } from './YieldLog.js';
+import type { Isic0111SchemeEntry } from './Isic0111SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PlantingRecord {
+export namespace Isic0111Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'cropVariety'
     | 'egressPermitted'
     | 'executionMode'
-    | 'fieldId'
     | 'governanceStatus'
-    | 'governorApprovalRequired'
-    | 'operatorId'
-    | 'plantingDate'
-    | 'plantingId'
-    | 'seedRateKgPerHa'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly field: $SingleLinkAccessor<CerealField>;
-    readonly yieldLogs: YieldLog.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic0111SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CropVariety'
+     *   display name: 'CreatedAt'
      */
-    readonly cropVariety: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -65,45 +64,45 @@ export namespace PlantingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FieldId'
-     */
-    readonly fieldId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernorApprovalRequired'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorApprovalRequired: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'ReceiptId'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PlantingDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly plantingDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlantingId'
+     *   display name: 'RootCid'
      */
-    readonly plantingId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeedRateKgPerHa'
+     *   display name: 'SchemeEntryId'
      */
-    readonly seedRateKgPerHa: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace PlantingRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PlantingRecord, PlantingRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0111Receipt, Isic0111Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PlantingRecord.Props = keyof PlantingRecord.Props,
-  > = $Osdk.Instance<PlantingRecord, OPTIONS, K>;
+    K extends keyof Isic0111Receipt.Props = keyof Isic0111Receipt.Props,
+  > = $Osdk.Instance<Isic0111Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PlantingRecord.Props = keyof PlantingRecord.Props,
+    K extends keyof Isic0111Receipt.Props = keyof Isic0111Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PlantingRecord extends $ObjectTypeDefinition {
+export interface Isic0111Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PlantingRecord';
-  primaryKeyApiName: 'plantingId';
+  apiName: 'Isic0111Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PlantingRecord.ObjectSet;
-    props: PlantingRecord.Props;
-    linksType: PlantingRecord.Links;
-    strictProps: PlantingRecord.StrictProps;
-    requiredProps: 'plantingId';
-    apiName: 'PlantingRecord';
-    description: 'A record of a planting event on a cereal field, including crop variety and seed rate.';
-    displayName: 'Planting Record';
+    objectSet: Isic0111Receipt.ObjectSet;
+    props: Isic0111Receipt.Props;
+    linksType: Isic0111Receipt.Links;
+    strictProps: Isic0111Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic0111Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-0111.';
+    displayName: 'ISIC-0111 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,30 @@ export interface PlantingRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      field: $ObjectMetadata.Link<CerealField, false>;
-      yieldLogs: $ObjectMetadata.Link<YieldLog, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic0111SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'plantingId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CropVariety'
-       */
-      cropVariety: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,45 +199,45 @@ export interface PlantingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FieldId'
-       */
-      fieldId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernorApprovalRequired'
+       *   display name: 'OntologyVerificationState'
        */
-      governorApprovalRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'ReceiptId'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlantingDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      plantingDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlantingId'
+       *   display name: 'RootCid'
        */
-      plantingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeedRateKgPerHa'
+       *   display name: 'SchemeEntryId'
        */
-      seedRateKgPerHa: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface PlantingRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PlantingRecord';
+    rid: 'ri.Isic0111Receipt';
     status: 'ACTIVE';
-    titleProperty: 'plantingId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PlantingRecord = {
+export const Isic0111Receipt = {
   type: 'object',
-  apiName: 'PlantingRecord',
+  apiName: 'Isic0111Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'plantingId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PlantingRecord',
+    rid: 'ri.Isic0111Receipt',
   },
-} satisfies PlantingRecord & { internalDoNotUseMetadata: { rid: string } } as PlantingRecord;
+} satisfies Isic0111Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic0111Receipt;
