@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace recordHarvestYield {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,35 +53,35 @@ export namespace recordHarvestYield {
       nullable: false;
       type: 'string';
     };
-    harvestDate: {
-      displayName: 'HarvestDate';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
-    moisturePercent: {
-      displayName: 'MoisturePercent';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    plantingId: {
-      displayName: 'PlantingId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    qualityGrade: {
-      displayName: 'QualityGrade';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    totalYieldTonnes: {
-      displayName: 'TotalYieldTonnes';
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,25 +95,19 @@ export namespace recordHarvestYield {
       nullable: false;
       type: 'string';
     };
-    yieldLogId: {
-      displayName: 'YieldLogId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    yieldPerHectare: {
-      displayName: 'YieldPerHectare';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
   };
 
   /**
-   * Log the harvest yield measurement including tonnage, moisture, and quality grade.
+   * Record a verified crosswalk edge from ISIC-0111.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,91 +115,88 @@ export namespace recordHarvestYield {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly harvestDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly moisturePercent?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly plantingId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly qualityGrade?: ActionParam.PrimitiveType<'string'> | null;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly totalYieldTonnes: ActionParam.PrimitiveType<'double'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly yieldLogId: ActionParam.PrimitiveType<'string'>;
-
-    readonly yieldPerHectare: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Log the harvest yield measurement including tonnage, moisture, and quality grade.
+     * Record a verified crosswalk edge from ISIC-0111.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: recordHarvestYield.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<recordHarvestYield.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Log the harvest yield measurement including tonnage, moisture, and quality grade.
+ * Record a verified crosswalk edge from ISIC-0111.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} harvestDate
- * @param {ActionParam.PrimitiveType<"double">} [moisturePercent]
- * @param {ActionParam.PrimitiveType<"string">} [plantingId]
- * @param {ActionParam.PrimitiveType<"string">} [qualityGrade]
- * @param {ActionParam.PrimitiveType<"double">} totalYieldTonnes
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} yieldLogId
- * @param {ActionParam.PrimitiveType<"double">} yieldPerHectare
  */
-export interface recordHarvestYield extends ActionDefinition<recordHarvestYield.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'recordHarvestYield';
-    description: 'Log the harvest yield measurement including tonnage, moisture, and quality grade.';
-    displayName: 'Record Harvest Yield';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-0111.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      YieldLog: {
+      Isic0111CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: recordHarvestYield.ParamsDefinition;
-    rid: 'ri.action.record-harvest-yield';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'record-harvest-yield';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: recordHarvestYield.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'recordHarvestYield';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'record-harvest-yield';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const recordHarvestYield: recordHarvestYield = {
-  apiName: 'recordHarvestYield',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'record-harvest-yield',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
